@@ -12,7 +12,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   List<Contact> contacts = [
     Contact(name: "Leo Messi", email: "messi@route.com", phone: "+2011111111", image: "assets/images/user_placeholder.jpg"),
     Contact(name: "El-balf", email: "elbalf@route.com", phone: "+2016666666", image: "assets/images/EL-balf.png"),
@@ -20,13 +19,11 @@ class _HomeScreenState extends State<HomeScreen> {
     Contact(name: "Leo Messi 2", email: "messi2@route.com", phone: "+2012222222", image: "assets/images/leo_messi_2.png"),
   ];
 
-  // وظيفة المسح
   void deleteContact(int index) {
     setState(() {
       contacts.removeAt(index);
     });
   }
-
 
   void addContact(Contact contact) {
     setState(() {
@@ -73,17 +70,18 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
-
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-
           if (contacts.isNotEmpty)
             FloatingActionButton(
               heroTag: "del",
               backgroundColor: const Color(0xFFF93E3E),
               onPressed: () => setState(() => contacts.clear()),
-              child: SvgPicture.asset('assets/icons/delete_2.svg', color: Colors.white),
+              child: SvgPicture.asset(
+                'assets/icons/delete_2.svg',
+                colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+              ),
             ),
           const SizedBox(height: 12),
           FloatingActionButton(

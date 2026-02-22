@@ -18,7 +18,6 @@ class ContactCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-
           Expanded(
             child: ClipRRect(
               borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
@@ -42,7 +41,6 @@ class ContactCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-
                 Row(
                   children: [
                     const Icon(Icons.email, size: 14, color: Color(0xFF29384D)),
@@ -57,7 +55,6 @@ class ContactCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 4),
-
                 Row(
                   children: [
                     const Icon(Icons.phone, size: 14, color: Color(0xFF29384D)),
@@ -66,7 +63,6 @@ class ContactCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFF93E3E),
@@ -78,7 +74,7 @@ class ContactCard extends StatelessWidget {
                   onPressed: onDelete,
                   child: SvgPicture.asset(
                     'assets/icons/delete_2.svg',
-                    color: Colors.white,
+                    colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                     height: 18,
                   ),
                 ),
